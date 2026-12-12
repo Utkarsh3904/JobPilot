@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { STATUSES, SOURCES, TRACKS } from "../models/application.model";
 
-const createApplicationSchema = z.object({
+export const createApplicationSchema = z.object({
     body: z.object({
         company: z.string().min(1, "Company name is required"),
         role: z.string().min(1),
@@ -10,8 +10,8 @@ const createApplicationSchema = z.object({
         source: z.enum(SOURCES).optional(),
         track: z.enum(TRACKS).optional(),
         appliedAt: z.coerce.date().optional(),
-        followUpAt: z.date().optional(),
-        deadlineAt: z.date().optional(),
+        followUpAt: z.coerce.date().optional(),
+        deadlineAt: z.coerce.date().optional(),
         resumeVersion: z.string().optional(),
         contact: z.string().optional(),
         jobUrl: z.string().optional(),

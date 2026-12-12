@@ -1,7 +1,7 @@
 import { STATUSES, SOURCES, TRACKS, Application } from "../models/application.model";
 
 export async function createApplication(userId:string, data:any){
-    const status = data.status ?? "APPLIED";
+    const status = data.status ?? "Applied";
 
     const lastApp = await Application.findOne({ userId, status }).sort({ position: -1 });
 
